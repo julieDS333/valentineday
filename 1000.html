@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Enemy Interrogation</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: monospace;
+      overflow: hidden;
+      transition: background 1s ease;
+    }
+
+    .sparkle-text {
+      position: fixed;
+      inset: 0;
+      font-size: 32px;
+      color: rgba(255, 182, 213, 0.25);
+      display: none;
+      flex-wrap: wrap;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .sparkle-text span {
+      margin: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      color: #111;
+      padding: 60px;
+      border-radius: 16px;
+      width: 520px;
+      text-align: center;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.7);
+      z-index: 1;
+      transition: all 1s ease;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.5;
+      margin-bottom: 30px;
+    }
+
+    button {
+      padding: 14px 26px;
+      margin: 10px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    #denyBtn {
+      background: #333;
+      color: white;
+    }
+
+    #lawyerBtn {
+      background: #555;
+      color: white;
+    }
+
+    .alert {
+      font-weight: bold;
+      margin-top: 20px;
+      min-height: 24px;
+      color: #c2185b;
+    }
+
+    .gif {
+      display: none;
+      margin-top: 30px;
+    }
+
+    .gif img {
+      width: 300px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="sparkle-text" id="sparkleText"></div>
+
+<div class="card" id="card">
+  <h1>ENEMY IDENTIFICATION REQUIRED</h1>
+  <p id="text">
+    You are suspected of being my valentine.<br>
+    This accusation is ridiculous.<br>
+    We've been seeing each other as long as Ted and the coat check girl.
+  </p>
+
+  <button id="denyBtn">I am NOT your valentine</button>
+  <button id="lawyerBtn">LAWYER</button>
+
+  <div class="alert" id="alert"></div>
+
+  <div class="gif" id="gif">
+    <img src="fabulou-sparkles.gif" alt="sparkles meme">
+  </div>
+</div>
+
+<script>
+  const denyBtn = document.getElementById("denyBtn");
+  const lawyerBtn = document.getElementById("lawyerBtn");
+  const alertText = document.getElementById("alert");
+  const sparkleText = document.getElementById("sparkleText");
+  const gif = document.getElementById("gif");
+  const text = document.getElementById("text");
+
+  let lies = 0;
+
+  const messages = [
+    "LIE DETECTED 🚨",
+    "You’ve barely known each other. Relax.",
+    "This denial is getting emotional.",
+    "Yeah okay this interrogation is compromised."
+  ];
+
+  function escalate() {
+    alertText.textContent = messages[lies] || "";
+    lies++;
+
+    if (lies >= 5) {
+      document.body.style.background = "#ff9acb";
+      sparkleText.style.display = "flex";
+      denyBtn.style.display = "none";
+      lawyerBtn.style.display = "none";
+
+      text.textContent =
+        "INTERROGATION FAILED.\n\nDespite the very reasonable amount of time we’ve been seeing each other,\nyou are clearly my valentine.";
+
+      gif.style.display = "block";
+    }
+  }
+
+  denyBtn.addEventListener("click", escalate);
+  lawyerBtn.addEventListener("click", escalate);
+
+  // generate sparkles text
+  for (let i = 0; i < 80; i++) {
+    const span = document.createElement("span");
+    span.textContent = "sparkles";
+    sparkleText.appendChild(span);
+  }
+</script>
+
+</body>
+</html>
